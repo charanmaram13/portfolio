@@ -282,27 +282,9 @@ export const PORTFOLIO_DATA = {
       ],
       technologies: ["Google Gemma 4", "Python", "React.js", "Node.js", "REST APIs"],
       modelOrIntegration: "Google Gemma 4 Model Integration",
-      githubUrl: "https://github.com/charanmaram13",
+      githubUrl: "https://github.com/charanmaram13/conceptquiz-ai",
+      liveUrl: "https://conceptquiz-ai.vercel.app",
       accentColor: "#00f0ff"
-    },
-    {
-      id: "preppilot-ai",
-      title: "PrepPilot AI",
-      tagline: "Personalized AI Exam Preparation with LeetCode Sync",
-      category: "AI / Machine Learning",
-      status: "In Progress",
-      problem: "Students and engineering aspirants struggle with scattered study resources, ineffective revision plans, and lack of automated practice tailored to targeted technical exams and coding tests.",
-      solution: "Developed PrepPilot AI to generate personalized exam preparation pathways, automated topic research dossiers, intelligent mock assessments, and seamless LeetCode tracking.",
-      features: [
-        "Personalized exam study timeline and roadmap synthesizer",
-        "AI-powered multi-source topic research and distilled summaries",
-        "Custom diagnostic assessment generation with instant scoring",
-        "Direct LeetCode problem recommendation and profile synchronization"
-      ],
-      technologies: ["React.js", "Node.js", "Express.js", "Python", "LeetCode API", "MongoDB"],
-      modelOrIntegration: "Intelligent Assessment Generator & LeetCode Pipeline",
-      githubUrl: "https://github.com/charanmaram13",
-      accentColor: "#7928ca"
     },
     {
       id: "digital-wellbeing-analyzer",
@@ -320,7 +302,8 @@ export const PORTFOLIO_DATA = {
       ],
       technologies: ["Python", "Machine Learning", "React.js", "Chart.js / Data Viz", "REST APIs"],
       modelOrIntegration: "Behavioral Habit Classifier & Risk Engine",
-      githubUrl: "https://github.com/charanmaram13",
+      githubUrl: "https://github.com/charanmaram13/digital-wellbeing-analyzer",
+      liveUrl: "https://digital-wellbeing-analyzer.vercel.app",
       accentColor: "#0070f3"
     },
     {
@@ -339,7 +322,6 @@ export const PORTFOLIO_DATA = {
       ],
       technologies: ["Sentinel API", "Python", "Satellite Imagery Processing", "React.js", "Node.js"],
       modelOrIntegration: "Copernicus Sentinel Satellite Integration & NDWI Pipeline",
-      githubUrl: "https://github.com/charanmaram13",
       accentColor: "#00f59b"
     },
     {
@@ -358,7 +340,8 @@ export const PORTFOLIO_DATA = {
       ],
       technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
       modelOrIntegration: "Full-Stack MERN Architecture",
-      githubUrl: "https://github.com/charanmaram13",
+      githubUrl: "https://github.com/charanmaram13/vibhav-fashions",
+      liveUrl: "https://vaibhav-woad.vercel.app",
       accentColor: "#ff007a"
     },
     {
@@ -377,8 +360,27 @@ export const PORTFOLIO_DATA = {
       ],
       technologies: ["Node.js", "Express.js", "React.js", "SQL", "Document Parsing", "Tailwind CSS"],
       modelOrIntegration: "Automated Statement Parser & Financial Forecasting Engine",
-      githubUrl: "https://github.com/charanmaram13",
       accentColor: "#ffd700"
+    },
+    {
+      id: "sls-jewellers",
+      title: "SLS Jewellers",
+      tagline: "Full-stack jewellery e-commerce platform with product browsing, shopping cart, and WhatsApp-based product sharing for customers.",
+      category: "Web Applications",
+      status: "Completed",
+      problem: "Traditional jewellery retail stores need an accessible, modern digital storefront where customers can browse high-value designs, manage carts, and initiate real-time product inquiries directly with the store.",
+      solution: "Engineered a full-stack jewellery e-commerce platform featuring high-resolution product showcases, categorized collections, intuitive cart workflows, and direct WhatsApp sharing integration for instant customer inquiries.",
+      features: [
+        "Full-stack jewellery product catalogue with category filtering",
+        "Interactive shopping cart and order management workflow",
+        "Direct WhatsApp product sharing for personalized inquiries",
+        "Responsive customer shopping experience across mobile and desktop"
+      ],
+      technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+      modelOrIntegration: "Full-Stack E-Commerce & WhatsApp Integration",
+      githubUrl: "https://github.com/charanmaram13/SLSJEWELLERS",
+      liveUrl: "https://slsjewellers.vercel.app",
+      accentColor: "#eab308"
     }
   ] as Project[],
 

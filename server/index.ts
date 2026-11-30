@@ -68,16 +68,16 @@ TECHNICAL SKILLS:
 FEATURED PROJECTS:
 1. ConceptQuiz AI (Status: In Progress)
    - Adaptive quiz platform using Google Gemma 4 model for concept-based question generation & real-time adaptive learning.
-2. PrepPilot AI (Status: In Progress)
-   - Personalized AI exam preparation platform with topic research, assessment generation, and LeetCode integration.
-3. Digital Wellbeing Analyzer (Status: Prototype)
+2. Digital Wellbeing Analyzer (Status: Prototype)
    - AI-based screen-time and habit pattern analyzer for daily/weekly activity, risk detection, and health recommendations.
-4. AquaMind (Status: Hackathon Project / Active Dev)
+3. AquaMind (Status: Hackathon Project / Active Dev)
    - Rural water body monitoring platform utilizing Copernicus Sentinel satellite imagery and Sentinel API.
-5. Vibhav Fashions (Status: Prototype)
+4. Vibhav Fashions (Status: Prototype)
    - Full-stack e-commerce platform for men's and kids' clothing built with React, Node.js, and MongoDB.
-6. Rupee Radar (Status: In Progress)
+5. Rupee Radar (Status: In Progress)
    - AI personal finance management app with expense tracking, budget planning, EMI & SIP tracking, and bank statement parser.
+6. SLS Jewellers (Status: Completed)
+   - Full-stack jewellery e-commerce platform with product browsing, shopping cart, and WhatsApp-based product sharing for customers.
 
 HACKATHONS:
 1. Build for Telangana Hackathon — AquaMind (Rural water body monitoring using satellite data).
@@ -103,11 +103,15 @@ function generateLocalResponse(message: string): string {
   }
 
   if (query.includes('project') || query.includes('what has he built') || query.includes('portfolio work')) {
-    return "Charan is developing several cutting-edge projects: 1) ConceptQuiz AI (powered by Google Gemma 4), 2) PrepPilot AI (exam prep with LeetCode sync), 3) Digital Wellbeing Analyzer (AI screen-time analyzer), 4) AquaMind (rural satellite water monitoring), 5) Vibhav Fashions (e-commerce platform), and 6) Rupee Radar (AI personal finance management). Which one would you like to explore in detail?";
+    return "Charan has built and developed several high-impact projects: 1) ConceptQuiz AI (powered by Google Gemma 4), 2) Digital Wellbeing Analyzer (AI screen-time analyzer), 3) AquaMind (rural satellite water monitoring), 4) Vibhav Fashions (e-commerce platform), 5) Rupee Radar (AI personal finance management), and 6) SLS Jewellers (jewellery e-commerce with WhatsApp sharing). Which one would you like to explore in detail?";
   }
 
   if (query.includes('conceptquiz') || query.includes('gemma')) {
     return "ConceptQuiz AI is an adaptive quiz generation engine powered by Google's Gemma 4 model! It analyzes conceptual understanding and generates dynamic questions that adapt in real time to learner proficiency.";
+  }
+
+  if (query.includes('sls') || query.includes('jeweller') || query.includes('jewelry')) {
+    return "SLS Jewellers is a full-stack jewellery e-commerce platform with product browsing, shopping cart, and WhatsApp-based product sharing for customers!";
   }
 
   if (query.includes('aquamind') || query.includes('water') || query.includes('satellite')) {
@@ -116,10 +120,6 @@ function generateLocalResponse(message: string): string {
 
   if (query.includes('rupee radar') || query.includes('finance') || query.includes('money')) {
     return "Rupee Radar is Charan's AI personal finance intelligence system! It automates expense tracking, budget plans, EMI schedules, SIP investments, and parses bank statements for deep financial insights.";
-  }
-
-  if (query.includes('preppilot') || query.includes('exam')) {
-    return "PrepPilot AI creates personalized exam roadmaps, dynamic topic research summaries, assessment tests, and synchronizes with LeetCode to elevate engineering preparation!";
   }
 
   if (query.includes('skill') || query.includes('stack') || query.includes('technology') || query.includes('programming') || query.includes('language')) {
