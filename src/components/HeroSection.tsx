@@ -1,241 +1,192 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Bot, Sparkles, ArrowRight, FileText, Volume2, 
-  VolumeX, Play, Square, MessageSquare, Terminal, Shield 
-} from 'lucide-react';
-import { NovaRobot } from './NovaRobot';
-import { soundEngine } from '../utils/audioEngine';
+import { ArrowDown, ArrowUpRight, Github, Mail, FileText, Code2, Sparkles, Layers } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { CurrentlyBuildingWidget } from './CurrentlyBuildingWidget';
 
 interface HeroSectionProps {
-  onOpenChat: (initialPrompt?: string) => void;
   onOpenResume: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenChat, onOpenResume }) => {
-  const [isSpeakingIntro, setIsSpeakingIntro] = useState(false);
-  const [subtitle, setSubtitle] = useState<string>('');
-  const [hasStartedIntro, setHasStartedIntro] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-
-  useEffect(() => {
-    setIsMuted(soundEngine.getIsMuted());
-  }, []);
-
-  const handleStartIntro = () => {
-    soundEngine.playSuccess();
-    setHasStartedIntro(true);
-    setIsSpeakingIntro(true);
-    
-    soundEngine.speak(
-      PORTFOLIO_DATA.nova.introSpeech,
-      (textChunk) => {
-        setSubtitle(textChunk);
-      },
-      () => {
-        setIsSpeakingIntro(false);
-      }
-    );
-  };
-
-  const handleStopIntro = () => {
-    soundEngine.stopSpeech();
-    setIsSpeakingIntro(false);
-    setSubtitle('');
-  };
-
-  const toggleMute = () => {
-    const muted = soundEngine.toggleMute();
-    setIsMuted(muted);
-  };
-
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
   return (
-    <section className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden">
-      {/* Background Ambience & Lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/3 right-10 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
+    <section className="relative min-h-[92vh] pt-32 pb-20 flex flex-col justify-center overflow-hidden">
+      {/* Background Subtle Geometric Pattern */}
+      <div className="absolute inset-0 bg-[radial-gradient(#E5E7EB_1px,transparent_1px)] [background-size:24px_24px] opacity-60 pointer-events-none" />
+      
+      {/* Soft warm ambient gradient blurs */}
+      <div className="absolute top-20 right-10 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute bottom-10 left-10 w-80 h-80 bg-amber-50/60 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Left Column: Brand, Tagline, Identity & CTAs */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-6 space-y-6 text-center lg:text-left z-10"
+          {/* Left Column: Typography, Tagline, Action Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-7 space-y-6"
           >
-            {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-300 shadow-[0_0_15px_rgba(0,240,255,0.15)]">
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-              <span>DIGITAL AGENT ARCHITECTURE • ACTIVE</span>
+            {/* Small Introduction */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E8E8E3] shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-[#4169E1]" />
+              <span className="text-xs font-semibold tracking-widest uppercase text-[#6B7280]">
+                HELLO, I'M
+              </span>
             </div>
 
-            {/* Owner & Website Name */}
+            {/* Main Heading */}
             <div>
-              <p className="font-mono text-sm tracking-widest text-slate-400 uppercase mb-1">
-                Portfolio of
-              </p>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-none">
-                CHARAN <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-300">MARAM</span>
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-[#202124] tracking-tight leading-none mb-3">
+                CHARAN MARAM
               </h1>
+              <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4169E1] tracking-tight">
+                I build useful things with code.
+              </p>
             </div>
 
-            {/* Main Tagline */}
-            <blockquote className="border-l-2 border-cyan-400 pl-4 py-1 font-mono text-base sm:text-lg text-cyan-200/90 font-medium italic">
-              "{PORTFOLIO_DATA.brand.tagline}"
-            </blockquote>
-
-            {/* Professional Roles Badges */}
-            <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
-              {PORTFOLIO_DATA.brand.roles.map((role, idx) => (
-                <span
-                  key={idx}
-                  className="px-3 py-1 rounded-md bg-slate-900/80 border border-cyan-500/20 text-xs font-mono text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition"
-                >
-                  {role}
-                </span>
-              ))}
-            </div>
-
-            {/* Brief Narrative */}
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-sans max-w-xl mx-auto lg:mx-0">
-              Pursuing <span className="text-slate-200 font-semibold">B.Tech in CSE (AI & ML)</span> at NIAT Hyderabad in collaboration with Chaitanya University (2024–2028). Specialized in algorithms with <span className="text-cyan-300 font-medium">C++</span>, building machine learning pipelines in <span className="text-cyan-300 font-medium">Python</span>, and deploying futuristic full-stack architectures.
+            {/* Description */}
+            <p className="text-lg sm:text-xl text-[#6B7280] leading-relaxed max-w-xl font-normal">
+              Full Stack Developer and AI/ML enthusiast exploring the intersection of technology, creativity, and real-world problem solving.
             </p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap gap-3.5 justify-center lg:justify-start pt-2">
+            {/* Three Clean Buttons: Explore Projects, GitHub, Contact Me */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-4">
               {/* Explore Projects */}
               <a
                 href="#projects"
-                onClick={() => soundEngine.playBeep(1000, 0.04)}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-semibold text-xs tracking-wider uppercase transition shadow-[0_0_25px_rgba(0,240,255,0.35)] flex items-center gap-2 group"
+                className="px-6 py-3.5 rounded-xl bg-[#4169E1] hover:bg-blue-700 text-white font-medium text-sm transition-all duration-200 inline-flex items-center gap-2 shadow-sm hover:shadow hover:-translate-y-0.5"
               >
                 <span>Explore Projects</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+                <ArrowDown className="w-4 h-4" />
               </a>
 
-              {/* Talk to NOVA */}
-              <button
-                onClick={() => {
-                  soundEngine.playSuccess();
-                  onOpenChat();
-                }}
-                className="px-6 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 hover:text-white font-mono text-xs tracking-wider uppercase transition flex items-center gap-2 shadow-[0_0_20px_rgba(0,240,255,0.15)]"
+              {/* GitHub */}
+              <a
+                href={PORTFOLIO_DATA.brand.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3.5 rounded-xl bg-white hover:bg-[#FAFAF7] border border-[#E8E8E3] hover:border-[#6B7280]/40 text-[#202124] font-medium text-sm transition-all duration-200 inline-flex items-center gap-2 shadow-2xs hover:-translate-y-0.5"
               >
-                <Bot className="w-4 h-4 text-cyan-400" />
-                <span>Talk to NOVA</span>
-              </button>
+                <Github className="w-4 h-4 text-[#202124]" />
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#6B7280]" />
+              </a>
 
-              {/* Download Resume */}
-              <button
-                onClick={() => {
-                  soundEngine.playBeep(900, 0.04);
-                  onOpenResume();
-                }}
-                className="px-5 py-3 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-slate-700 hover:border-slate-500 text-slate-300 font-mono text-xs tracking-wider uppercase transition flex items-center gap-2"
+              {/* Contact Me */}
+              <a
+                href="#contact"
+                className="px-5 py-3.5 rounded-xl bg-white hover:bg-[#FAFAF7] border border-[#E8E8E3] hover:border-[#6B7280]/40 text-[#202124] font-medium text-sm transition-all duration-200 inline-flex items-center gap-2 shadow-2xs hover:-translate-y-0.5"
               >
-                <FileText className="w-4 h-4 text-slate-400" />
-                <span>Resume</span>
+                <Mail className="w-4 h-4 text-[#4169E1]" />
+                <span>Contact Me</span>
+              </a>
+
+              {/* Resume Quick Link */}
+              <button
+                onClick={onOpenResume}
+                className="px-4 py-3.5 rounded-xl text-[#6B7280] hover:text-[#202124] hover:bg-white text-xs font-medium transition inline-flex items-center gap-1.5"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#4169E1]" />
+                <span>View CV</span>
               </button>
             </div>
           </motion.div>
 
-          {/* Right Column: 3D NOVA Robot Stage */}
-          <motion.div 
+          {/* Right Column: Creative Visual Playground & Currently Building Widget */}
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-6 relative flex flex-col items-center justify-center"
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="lg:col-span-5 flex flex-col items-center lg:items-end justify-center relative"
           >
-            {/* Holographic Glowing Backdrop Base */}
-            <div className="absolute inset-0 bg-radial-gradient from-cyan-500/10 via-transparent to-transparent pointer-events-none" />
+            {/* Visual Playground Card */}
+            <div className="w-full max-w-md bg-white border border-[#E8E8E3] rounded-3xl p-6 sm:p-7 shadow-sm relative overflow-hidden">
+              
+              {/* Subtle accent corner ornament */}
+              <div className="absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl from-blue-50 to-transparent rounded-bl-3xl pointer-events-none" />
 
-            {/* 3D Robot Frame */}
-            <div className="relative w-full h-[420px] sm:h-[480px] lg:h-[540px] rounded-3xl bg-slate-950/40 border border-cyan-500/30 backdrop-blur-xs overflow-hidden shadow-[0_0_50px_rgba(0,240,255,0.15)]">
-              {/* Scanline effect */}
-              <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px] pointer-events-none z-10 opacity-30" />
+              {/* Abstract Floating Geometric Illustration Canvas */}
+              <div className="relative h-44 w-full bg-[#FAFAF7] rounded-2xl border border-[#E8E8E3]/80 p-4 flex items-center justify-center overflow-hidden mb-6">
+                
+                {/* Dot matrix backdrop */}
+                <div className="absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:12px_12px] opacity-70" />
 
-              {/* Corner Sci-Fi Bracket Highlights */}
-              <div className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-cyan-400 z-10 pointer-events-none" />
-              <div className="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-cyan-400 z-10 pointer-events-none" />
-              <div className="absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-cyan-400 z-10 pointer-events-none" />
-              <div className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-cyan-400 z-10 pointer-events-none" />
+                {/* Floating Geometric Elements (No robots, no avatars) */}
+                <motion.div
+                  animate={{
+                    y: [0, -8, 0],
+                    rotate: [0, 4, 0]
+                  }}
+                  transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute left-8 top-7 w-12 h-12 rounded-2xl bg-white border border-[#E8E8E3] shadow-xs flex items-center justify-center"
+                >
+                  <Code2 className="w-6 h-6 text-[#4169E1]" />
+                </motion.div>
 
-              {/* The 3D NOVA Robot */}
-              <NovaRobot 
-                onNovaClick={() => {
-                  if (!isSpeakingIntro) {
-                    handleStartIntro();
-                  } else {
-                    onOpenChat();
-                  }
-                }} 
-              />
-            </div>
+                <motion.div
+                  animate={{
+                    y: [0, 8, 0],
+                    rotate: [0, -5, 0]
+                  }}
+                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+                  className="absolute right-10 top-6 w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 shadow-2xs flex items-center justify-center"
+                >
+                  <Sparkles className="w-5 h-5 text-[#4169E1]" />
+                </motion.div>
 
-            {/* NOVA Speech Audio Controller & Live Subtitles Bar */}
-            <div className="w-full mt-4 bg-slate-950/90 border border-cyan-500/30 rounded-2xl p-4 shadow-xl backdrop-blur-md">
-              <div className="flex items-center justify-between gap-3 mb-2">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-cyan-400 animate-pulse" />
-                  <span className="text-xs font-mono text-cyan-300 font-bold uppercase tracking-wider">
-                    NOVA VOCAL BRIEFING
-                  </span>
-                </div>
+                <motion.div
+                  animate={{
+                    y: [0, -6, 0],
+                    rotate: [0, 6, 0]
+                  }}
+                  transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+                  className="absolute right-14 bottom-5 w-10 h-10 rounded-xl bg-white border border-[#E8E8E3] shadow-2xs flex items-center justify-center"
+                >
+                  <Layers className="w-5 h-5 text-[#202124]" />
+                </motion.div>
 
-                <div className="flex items-center gap-2">
-                  {!isSpeakingIntro ? (
-                    <button
-                      onClick={handleStartIntro}
-                      className="px-3 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-300 text-xs font-mono flex items-center gap-1.5 transition"
-                    >
-                      <Play className="w-3 h-3 fill-current" />
-                      <span>{hasStartedIntro ? 'Replay Intro' : 'Play Intro Speech'}</span>
-                    </button>
-                  ) : (
-                    <button
-                      onClick={handleStopIntro}
-                      className="px-3 py-1 rounded-lg bg-red-950/60 hover:bg-red-900/80 border border-red-500/50 text-red-300 text-xs font-mono flex items-center gap-1.5 transition"
-                    >
-                      <Square className="w-3 h-3 fill-current" />
-                      <span>Skip Intro</span>
-                    </button>
-                  )}
-
-                  <button
-                    onClick={toggleMute}
-                    title={isMuted ? 'Unmute' : 'Mute'}
-                    className="p-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-cyan-400 transition"
-                  >
-                    {isMuted ? <VolumeX className="w-3.5 h-3.5 text-red-400" /> : <Volume2 className="w-3.5 h-3.5 text-cyan-400" />}
-                  </button>
+                {/* Center Geometric Prism / Isometric Composition */}
+                <div className="relative z-10 flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#202124] to-[#374151] shadow-md flex items-center justify-center text-white text-xl font-bold tracking-tight">
+                    <span>CM</span>
+                  </div>
+                  <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-[#E8E8E3] text-[10px] font-mono font-medium text-[#6B7280]">
+                    <span>CSE (AI & ML)</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Subtitle Telemetry Display */}
-              <div className="p-2.5 rounded-xl bg-black/60 border border-cyan-500/20 font-mono text-xs text-slate-300 min-h-[46px] flex items-center">
-                {isSpeakingIntro && subtitle ? (
-                  <p className="text-cyan-300 animate-fade leading-relaxed">
-                    <span className="text-cyan-400 font-bold mr-1">&gt; NOVA:</span>
-                    "{subtitle}"
-                  </p>
-                ) : (
-                  <p className="text-slate-500 italic">
-                    {hasStartedIntro 
-                      ? "NOVA has concluded the verbal transmission. Feel free to interact or ask questions."
-                      : "Click 'Play Intro Speech' to hear NOVA introduce Charan Maram, or click NOVA directly!"}
-                  </p>
-                )}
+              {/* Mini Interactive Widget: Currently Building */}
+              <div className="w-full">
+                <CurrentlyBuildingWidget />
               </div>
             </div>
-
           </motion.div>
-
         </div>
+
+        {/* Sub-hero Highlights Bar */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-14 mt-14 border-t border-[#E8E8E3]">
+          <div className="p-4 rounded-xl bg-white/70 border border-[#E8E8E3]/60">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Primary Focus</span>
+            <span className="text-base font-bold text-[#202124] mt-0.5 block">Full Stack & AI/ML</span>
+          </div>
+          <div className="p-4 rounded-xl bg-white/70 border border-[#E8E8E3]/60">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Core Languages</span>
+            <span className="text-base font-bold text-[#202124] mt-0.5 block">C++, Python, JS</span>
+          </div>
+          <div className="p-4 rounded-xl bg-white/70 border border-[#E8E8E3]/60">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Academics</span>
+            <span className="text-base font-bold text-[#202124] mt-0.5 block">B.Tech 2024–2028</span>
+          </div>
+          <div className="p-4 rounded-xl bg-white/70 border border-[#E8E8E3]/60">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Location</span>
+            <span className="text-base font-bold text-[#202124] mt-0.5 block">Hyderabad, India</span>
+          </div>
+        </div>
+
       </div>
     </section>
   );
 };
-

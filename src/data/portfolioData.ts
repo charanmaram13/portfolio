@@ -9,9 +9,7 @@ export interface Project {
   status: 'Completed' | 'In Progress' | 'Prototype' | 'Hackathon Project';
   githubUrl?: string;
   liveUrl?: string;
-  modelOrIntegration?: string;
-  accentColor: string;
-  category: 'AI / Machine Learning' | 'Web Applications' | 'Environmental AI' | 'FinTech';
+  category: string;
 }
 
 export interface Hackathon {
@@ -40,35 +38,18 @@ export interface SkillCategory {
   description: string;
   skills: {
     name: string;
-    level: 'Core Mastery' | 'Advanced' | 'Intermediate' | 'Active Focus';
+    level: string;
     isHighlight?: boolean;
     description: string;
-    iconName?: string;
   }[];
 }
 
 export const PORTFOLIO_DATA = {
   brand: {
-    name: "CHARAN.AI",
-    owner: "Charan Maram",
-    tagline: "I Don't Just Write Code. I Build Possibilities.",
-    roles: [
-      "Creative Innovator",
-      "Full Stack Developer",
-      "AI Enthusiast",
-      "Future Entrepreneur"
-    ],
-    personality: [
-      "Curious learner",
-      "Creative thinker",
-      "Problem solver",
-      "Driven to build impactful products & scalable startups"
-    ],
-    goals: [
-      "Software Developer Opportunities",
-      "AI/ML Research & Engineering Opportunities",
-      "Startup Collaborations & Tech Networking"
-    ],
+    name: "CHARAN MARAM",
+    headline: "I build useful things with code.",
+    subheadline: "Full Stack Developer · AI/ML Enthusiast · Creative Problem Solver",
+    bio: "Computer Science student specializing in AI & Machine Learning with a deep passion for building reliable software, exploring generative models, and crafting products that solve genuine human problems.",
     location: "Hyderabad, Telangana, India",
     hometown: "Vinukonda, Andhra Pradesh, India",
     email: "charanmaram1311@gmail.com",
@@ -81,20 +62,6 @@ export const PORTFOLIO_DATA = {
     }
   },
 
-  nova: {
-    name: "NOVA",
-    role: "Digital Representative & AI Assistant to Charan Maram",
-    voice: "Futuristic Cybernetic Voice",
-    introSpeech: "Hey there! Welcome to CHARAN.AI. I'm NOVA, Charan's AI assistant. Let me introduce you to Charan Maram — a creative innovator, developer and AI enthusiast currently pursuing B.Tech in Computer Science and Engineering with a specialization in AI and Machine Learning. He's passionate about artificial intelligence, solving real-world problems and transforming creative ideas into technology-driven products. Want to explore what he's building? Let's get started!",
-    quickQuestions: [
-      "Who is Charan Maram?",
-      "Tell me about his AI projects",
-      "What are his strongest skills?",
-      "Tell me about his education",
-      "How can I contact Charan?"
-    ]
-  },
-
   education: [
     {
       degree: "B.Tech in Computer Science and Engineering (AI & ML)",
@@ -104,7 +71,7 @@ export const PORTFOLIO_DATA = {
       location: "Hyderabad, Telangana",
       details: [
         "Specializing in Artificial Intelligence and Machine Learning",
-        "Deep focus on DSA, Advanced Problem Solving, Machine Learning models and Full Stack Engineering"
+        "Focused coursework on Data Structures & Algorithms, Machine Learning fundamentals, and Full Stack Engineering"
       ]
     },
     {
@@ -114,18 +81,18 @@ export const PORTFOLIO_DATA = {
       score: "958 / 1000",
       location: "Vijayawada, Andhra Pradesh",
       details: [
-        "Scored 958/1000 with exceptional performance in Mathematics, Physics and Chemistry",
-        "Rigorous analytical grounding and competitive entrance preparation"
+        "Secured 958/1000 with distinction in Mathematics, Physics, and Chemistry",
+        "Strong analytical foundations in problem solving and competitive entrance preparation"
       ]
     },
     {
-      degree: "Secondary School Education (Class 10)",
+      degree: "Secondary School Certificate (Class 10)",
       institution: "Narayana Group of Schools",
       period: "2021 – 2022",
       score: "548 / 600",
       location: "Guntur, Andhra Pradesh",
       details: [
-        "Scored 548/600 with outstanding academic distinction across STEM subjects"
+        "Scored 548/600 with high academic honors across science and mathematics"
       ]
     }
   ] as EducationItem[],
@@ -133,133 +100,115 @@ export const PORTFOLIO_DATA = {
   skills: [
     {
       category: "Programming Languages",
-      description: "Core languages for systems, algorithms, AI & full-stack development",
+      description: "Core languages used daily for systems, algorithms, and application backends",
       skills: [
         {
           name: "C++",
-          level: "Core Mastery",
+          level: "Primary Strength",
           isHighlight: true,
-          description: "Primary language for Data Structures, Algorithms & Competitive Programming. Deep expertise in STL, memory, and high-performance logic."
+          description: "Primary choice for Data Structures, Algorithms, and Competitive Programming. Deep practical grasp of the Standard Template Library (STL) and memory efficiency."
         },
         {
           name: "Python",
-          level: "Core Mastery",
+          level: "Primary Strength",
           isHighlight: true,
-          description: "Primary language for AI, Machine Learning, data processing, backend automation, and Gemini/Gemma model workflows."
+          description: "Used for Machine Learning workflows, data scripting, backend automation, and integrating foundational AI models."
         },
         {
           name: "JavaScript",
-          level: "Advanced",
+          level: "Proficient",
           isHighlight: false,
-          description: "Modern ES6+, asynchronous scripting, full-stack application development, and interactive web architecture."
+          description: "Modern ES6+ syntax, asynchronous programming, interactive browser interfaces, and Node.js runtimes."
         },
         {
           name: "C",
-          level: "Intermediate",
+          level: "Working Knowledge",
           isHighlight: false,
-          description: "Foundational systems programming, memory architectures, pointers, and low-level computational principles."
+          description: "Foundational understanding of pointers, system memory, and low-level computational structure."
         }
       ]
     },
     {
-      category: "Frontend Development",
-      description: "Futuristic, reactive user interfaces and modern responsive design systems",
+      category: "Frontend & Web",
+      description: "Crafting responsive, clean interfaces with modern standards",
       skills: [
         {
           name: "React.js",
-          level: "Advanced",
+          level: "Proficient",
           isHighlight: true,
-          description: "Component architecture, hooks, state management, SPA design, and reactive cyber-interfaces."
+          description: "Functional component architecture, custom hooks, state management, and modern Single Page Application engineering."
         },
         {
-          name: "HTML5 & Modern CSS",
-          level: "Advanced",
+          name: "HTML5 & CSS3 / Tailwind",
+          level: "Proficient",
           isHighlight: false,
-          description: "Semantic web architecture, glassmorphism, responsive grid/flexbox layouts, and futuristic styling."
+          description: "Semantic markup, utility-first styling with Tailwind CSS, responsive layouts, and accessible UI design."
         }
       ]
     },
     {
       category: "Backend & Systems",
-      description: "Scalable server architectures, RESTful routing, and event-driven backends",
+      description: "Building scalable server endpoints and API integrations",
       skills: [
         {
           name: "Node.js",
-          level: "Advanced",
+          level: "Proficient",
           isHighlight: true,
-          description: "Asynchronous runtime, non-blocking I/O architectures, microservices, and server-side logic."
+          description: "Non-blocking event loop programming, REST services, and server-side business logic."
         },
         {
           name: "Express.js",
-          level: "Advanced",
+          level: "Proficient",
           isHighlight: false,
-          description: "RESTful API engineering, middleware pipelines, authentication, and secure request validation."
+          description: "Routing architecture, middleware pipelines, error handling, and request validation."
         }
       ]
     },
     {
       category: "Databases & Storage",
-      description: "Structured relational models and scalable NoSQL schema design",
+      description: "Managing structured and unstructured application state",
       skills: [
         {
           name: "SQL",
-          level: "Advanced",
+          level: "Proficient",
           isHighlight: false,
-          description: "Relational modeling, complex joins, data integrity, normalization, and ACID compliant query optimization."
+          description: "Relational database schema modeling, queries, joins, and data normalization."
         },
         {
           name: "MongoDB",
-          level: "Advanced",
+          level: "Proficient",
           isHighlight: false,
-          description: "Document-oriented database design, aggregation pipelines, schema validation, and flexible indexing."
+          description: "Document storage, aggregation queries, and schema modeling with Mongoose."
         }
       ]
     },
     {
-      category: "Engineering Tools & Workflows",
-      description: "Developer tooling, version control, and API ecosystems",
+      category: "Tools & Focus Areas",
+      description: "Development tools and active technical pursuits",
       skills: [
         {
           name: "Git & GitHub",
-          level: "Advanced",
+          level: "Proficient",
           isHighlight: true,
-          description: "Distributed version control, collaborative workflows, CI branching, and open-source hygiene."
+          description: "Version control, feature branching, pull requests, and collaborative code hygiene."
         },
         {
           name: "REST APIs",
-          level: "Advanced",
+          level: "Proficient",
           isHighlight: false,
-          description: "Contract-first API design, JSON payloads, external web-service integrations, and rate limiting."
-        }
-      ]
-    },
-    {
-      category: "Active Focus & Specialized Interests",
-      description: "Cutting-edge domains currently being explored and deepened",
-      skills: [
-        {
-          name: "Machine Learning",
-          level: "Active Focus",
-          isHighlight: true,
-          description: "Supervised and unsupervised learning, mathematical foundations, model evaluation and deployment."
+          description: "Designing and consuming clean, predictable JSON-based HTTP application interfaces."
         },
         {
-          name: "Deep Learning",
+          name: "Machine Learning & Deep Learning",
           level: "Active Focus",
           isHighlight: true,
-          description: "Neural network architectures, tensor operations, computer vision, and foundation model fine-tuning."
+          description: "Studying supervised/unsupervised algorithms, neural networks, and model inference pipelines."
         },
         {
-          name: "Competitive Programming",
+          name: "Competitive Programming & DSA",
           level: "Active Focus",
           isHighlight: true,
-          description: "Advanced algorithms, LeetCode problem solving, complexity optimization, and mathematical challenges."
-        },
-        {
-          name: "Data Structures & Algorithms",
-          level: "Active Focus",
-          isHighlight: true,
-          description: "Trees, graphs, dynamic programming, heaps, and algorithmic efficiency in C++."
+          description: "Daily problem-solving practice on LeetCode focusing on dynamic programming, trees, and graphs."
         }
       ]
     }
@@ -269,118 +218,106 @@ export const PORTFOLIO_DATA = {
     {
       id: "concept-quiz-ai",
       title: "ConceptQuiz AI",
-      tagline: "AI-Powered Adaptive Quiz Generation Platform powered by Gemma 4",
+      tagline: "Adaptive quiz generation platform powered by Google's Gemma model.",
+      problem: "Traditional quizzes are often rigid and static, failing to identify whether a student genuinely grasps underlying concepts or has merely memorized answers.",
+      solution: "Engineered an intelligent quiz engine that generates conceptual questions dynamically using Google's Gemma model, adapting real-time difficulty to match learner proficiency.",
+      features: [
+        "Concept-based question generation with Gemma integration",
+        "Real-time difficulty adjustment based on student performance",
+        "Clear conceptual breakdowns for incorrect choices",
+        "Interactive analytics highlighting specific knowledge gaps"
+      ],
+      technologies: ["Google Gemma", "Python", "React.js", "Node.js", "REST APIs"],
       category: "AI / Machine Learning",
       status: "In Progress",
-      problem: "Traditional education platforms deliver static, one-size-fits-all quizzes that fail to evaluate conceptual understanding or adapt to an individual learner's weaknesses in real time.",
-      solution: "Engineered an intelligent quiz engine leveraging Google's Gemma 4 model that generates conceptual, high-order reasoning questions on the fly and dynamically adjusts challenge based on response patterns.",
-      features: [
-        "Gemma 4 powered concept-based question generation",
-        "Adaptive real-time difficulty adjustment engine",
-        "In-depth concept explanation and diagnostic breakdown",
-        "Interactive analytics on learner misconceptions and topic mastery"
-      ],
-      technologies: ["Google Gemma 4", "Python", "React.js", "Node.js", "REST APIs"],
-      modelOrIntegration: "Google Gemma 4 Model Integration",
       githubUrl: "https://github.com/charanmaram13/conceptquiz-ai",
-      liveUrl: "https://conceptquiz-ai.vercel.app",
-      accentColor: "#00f0ff"
+      liveUrl: "https://conceptquiz-ai.vercel.app"
     },
     {
       id: "digital-wellbeing-analyzer",
       title: "Digital Wellbeing Analyzer",
-      tagline: "AI-Based Screen-Time Pattern Analyzer & Habit Risk Detector",
+      tagline: "AI-based screen-time and habit pattern analyzer for healthier digital routines.",
+      problem: "Screen-time fatigue and digital distraction frequently go unaddressed because users lack clear, category-aware insights into their daily device usage loops.",
+      solution: "Created an analytics tool that processes daily and weekly digital usage logs, classifies app categories, and flags potential fatigue or burnout habits.",
+      features: [
+        "Daily and weekly screen-time breakdown and category visualization",
+        "Habit pattern detection and context-switching fatigue indicators",
+        "Personalized recommendations to encourage balanced focus",
+        "Clean, interactive visualization dashboard"
+      ],
+      technologies: ["Python", "Machine Learning", "React.js", "Data Visualization", "REST APIs"],
       category: "AI / Machine Learning",
       status: "Prototype",
-      problem: "Modern digital overload causes unnoticed productivity losses, high context-switching fatigue, and behavioral burnout due to passive app consumption.",
-      solution: "Created an intelligent analytics platform that ingests daily and weekly digital usage logs, extracts fine-grained app categories, identifies unhealthy behavioral loops, and calculates burn-out risk indicators.",
-      features: [
-        "Comprehensive daily and weekly screen-time telemetry",
-        "Granular app and category usage pattern distribution",
-        "AI habit risk classification and contextual fatigue warnings",
-        "Personalized actionable digital health recommendations"
-      ],
-      technologies: ["Python", "Machine Learning", "React.js", "Chart.js / Data Viz", "REST APIs"],
-      modelOrIntegration: "Behavioral Habit Classifier & Risk Engine",
       githubUrl: "https://github.com/charanmaram13/digital-wellbeing-analyzer",
-      liveUrl: "https://digital-wellbeing-analyzer.vercel.app",
-      accentColor: "#0070f3"
+      liveUrl: "https://digital-wellbeing-analyzer.vercel.app"
     },
     {
       id: "aquamind",
       title: "AquaMind",
-      tagline: "Rural Water Body Monitoring using Satellite Imagery & Sentinel API",
-      category: "Environmental AI",
-      status: "Hackathon Project",
-      problem: "Rural water bodies, lakes, and vital reservoirs in agricultural regions experience rapid desiccation, contamination, or illegal encroachment without timely alerts reaching local administrators.",
-      solution: "Formulated AquaMind to automate continuous water body health surveillance by processing multispectral Sentinel satellite imagery, computing NDWI (Normalized Difference Water Index), and monitoring reservoir fluctuations.",
+      tagline: "Rural water body monitoring using multispectral satellite imagery.",
+      problem: "Village reservoirs and rural lakes can dry up or suffer undetected encroachment, while manual surveys are slow and infrequent across expansive geographies.",
+      solution: "Conceptualized and built AquaMind to process satellite imagery via the Sentinel API, computing the Normalized Difference Water Index (NDWI) to track reservoir changes.",
       features: [
-        "Multispectral satellite imagery acquisition via Sentinel API",
-        "Automated water surface area extraction & NDWI calculation",
-        "Temporal health tracking and seasonal depletion alerts",
-        "Rural environmental analytics dashboard for community impact"
+        "Multispectral satellite imagery retrieval via Sentinel API",
+        "Automated surface water calculation using NDWI formulas",
+        "Seasonal depletion tracking for rural environmental awareness",
+        "Intuitive map dashboard built for regional monitoring"
       ],
-      technologies: ["Sentinel API", "Python", "Satellite Imagery Processing", "React.js", "Node.js"],
-      modelOrIntegration: "Copernicus Sentinel Satellite Integration & NDWI Pipeline",
-      accentColor: "#00f59b"
+      technologies: ["Sentinel API", "Python", "Satellite Data", "React.js", "Node.js"],
+      category: "Environmental AI",
+      status: "Hackathon Project"
     },
     {
       id: "vibhav-fashions",
       title: "Vibhav Fashions",
-      tagline: "Full-Stack Fashion E-Commerce Platform for Men & Kids",
-      category: "Web Applications",
-      status: "Prototype",
-      problem: "Local specialized fashion retail brands require responsive, modern digital storefronts with seamless inventory visibility, cart management, and fluid customer buying journeys.",
-      solution: "Architected a full-stack e-commerce web platform engineered with React and MongoDB, featuring high-speed product catalog browsing, categorized collections for men and kids, and cart checkout architecture.",
+      tagline: "Full-stack apparel e-commerce platform with catalog browsing and checkout.",
+      problem: "Regional apparel stores require a streamlined online storefront that allows customers to discover seasonal collections with fast search and simple checkout.",
+      solution: "Built a full-stack e-commerce web application featuring high-resolution product showcases, categorized collections for men and kids, and persistent shopping cart states.",
       features: [
-        "Dynamic product catalog with filtering, sorting, and image galleries",
-        "Curated collections for men's fashion and kids' apparel",
-        "Reactive cart state management and checkout workflow",
-        "Robust MongoDB data layer for inventory and order management"
+        "Responsive product catalog with filtering and category sorting",
+        "Curated fashion collections for men and kids",
+        "Shopping cart state management and checkout workflow",
+        "MongoDB backend for product inventory and order handling"
       ],
       technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
-      modelOrIntegration: "Full-Stack MERN Architecture",
+      category: "Web Applications",
+      status: "Prototype",
       githubUrl: "https://github.com/charanmaram13/vibhav-fashions",
-      liveUrl: "https://vaibhav-woad.vercel.app",
-      accentColor: "#ff007a"
+      liveUrl: "https://vaibhav-woad.vercel.app"
     },
     {
       id: "rupee-radar",
       title: "Rupee Radar",
-      tagline: "AI-Powered Personal Finance & Transaction Intelligence System",
-      category: "FinTech",
-      status: "In Progress",
-      problem: "Individuals face difficulty tracking fragmented expenditures across UPI, bank statements, recurring EMIs, and SIP investments, making holistic wealth planning stressful.",
-      solution: "Engineered Rupee Radar, an intelligent financial cockpit that provides automated expense classification, monthly budget enforcement, EMI tracking, SIP portfolio monitoring, and bank statement transaction ingestion.",
+      tagline: "Personal finance and transaction intelligence system for Indian consumers.",
+      problem: "Managing multiple UPI payments, credit commitments, EMI calendars, and monthly SIP contributions in separate apps makes personal budgeting unnecessarily complicated.",
+      solution: "Developed Rupee Radar to aggregate financial tracking with automated expense classification, monthly budget boundaries, and statement transaction ingestion.",
       features: [
-        "Smart expense categorization and monthly budget alerts",
-        "Dedicated EMI calendar and upcoming payment alerts",
-        "SIP and recurring mutual fund investment performance tracking",
-        "Bank statement parser for automated transaction extraction and analysis"
+        "Automated expense categorization and monthly budget thresholds",
+        "Dedicated EMI calendar with payment milestone reminders",
+        "SIP investment monitoring and recurring expense alerts",
+        "Statement parser to extract transactions and simplify bookkeeping"
       ],
       technologies: ["Node.js", "Express.js", "React.js", "SQL", "Document Parsing", "Tailwind CSS"],
-      modelOrIntegration: "Automated Statement Parser & Financial Forecasting Engine",
-      accentColor: "#ffd700"
+      category: "FinTech",
+      status: "In Progress"
     },
     {
       id: "sls-jewellers",
       title: "SLS Jewellers",
       tagline: "Full-stack jewellery e-commerce platform with product browsing, shopping cart, and WhatsApp-based product sharing for customers.",
-      category: "Web Applications",
-      status: "Completed",
-      problem: "Traditional jewellery retail stores need an accessible, modern digital storefront where customers can browse high-value designs, manage carts, and initiate real-time product inquiries directly with the store.",
-      solution: "Engineered a full-stack jewellery e-commerce platform featuring high-resolution product showcases, categorized collections, intuitive cart workflows, and direct WhatsApp sharing integration for instant customer inquiries.",
+      problem: "Jewellery retail requires a polished digital catalog where customers can inspect delicate designs, manage carts, and initiate immediate one-on-one inquiries directly with the boutique.",
+      solution: "Engineered an end-to-end jewellery e-commerce web platform featuring categorized product showcases, dynamic cart workflows, and direct WhatsApp sharing integration for instant customer inquiries.",
       features: [
-        "Full-stack jewellery product catalogue with category filtering",
+        "Curated jewellery product catalog with high-resolution imagery",
         "Interactive shopping cart and order management workflow",
         "Direct WhatsApp product sharing for personalized inquiries",
-        "Responsive customer shopping experience across mobile and desktop"
+        "Mobile-first responsive design tailored for luxury shoppers"
       ],
       technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
-      modelOrIntegration: "Full-Stack E-Commerce & WhatsApp Integration",
+      category: "Web Applications",
+      status: "Completed",
       githubUrl: "https://github.com/charanmaram13/SLSJEWELLERS",
-      liveUrl: "https://slsjewellers.vercel.app",
-      accentColor: "#eab308"
+      liveUrl: "https://slsjewellers.vercel.app"
     }
   ] as Project[],
 
@@ -389,83 +326,50 @@ export const PORTFOLIO_DATA = {
       id: "build-for-telangana",
       title: "Build for Telangana Hackathon",
       project: "AquaMind — Rural Water Body Monitoring",
-      role: "Lead Developer & Concept Architect",
+      role: "Lead Developer",
       period: "2025 – 2026",
-      description: "Engineered an AI & satellite-powered environmental platform to address rural water scarcity and track reservoir health across Telangana state using Sentinel multispectral data.",
-      tags: ["Sentinel API", "Satellite Data", "Environmental AI", "Python", "Full Stack"],
-      highlight: "Tackled critical regional ecological challenge with real-world satellite integration"
+      description: "Built an environmental platform utilizing Copernicus Sentinel satellite data to monitor rural water reservoir health across Telangana state.",
+      tags: ["Sentinel API", "Satellite Imagery", "Python", "Full Stack"],
+      highlight: "Tackled regional water conservation using open satellite data pipelines"
     },
     {
       id: "srujana-2026",
       title: "Srujana 2026",
-      project: "Rupee Radar — AI Personal Finance",
-      role: "Full-Stack & Systems Developer",
+      project: "Rupee Radar — Personal Finance Tracker",
+      role: "Full-Stack Developer",
       period: "2026",
-      description: "Presented an innovative fintech platform enabling Indian consumers to track bank statements, manage EMIs, and forecast SIP wealth goals with automated document parsing.",
-      tags: ["FinTech", "Document Intelligence", "Full Stack", "Data Analytics"],
-      highlight: "Highlighted smart consumer financial resilience and automated statement analytics"
+      description: "Showcased a personal finance application helping users organize fragmented bank statements, track recurring EMIs, and forecast SIP investments.",
+      tags: ["FinTech", "Document Parsing", "Node.js", "React.js"],
+      highlight: "Designed for practical everyday financial planning"
     },
     {
       id: "hack-with-hyderabad",
       title: "Hack With Hyderabad 3.0",
-      project: "Innovative Software Engineering Track",
-      role: "Core Developer",
+      project: "Collaborative Engineering Track",
+      role: "Team Developer",
       period: "2025",
-      description: "Collaborated in an intensive hackathon environment in Hyderabad, conceptualizing and rapid-prototyping high-impact web and AI-driven solutions.",
-      tags: ["Rapid Prototyping", "Full Stack", "AI Integration", "Collaborative Dev"],
-      highlight: "Fast-paced team collaboration, rapid development, and architecture validation"
+      description: "Collaborated in an intensive hackathon environment, ideating and prototyping web solutions under rapid sprint deadlines.",
+      tags: ["Rapid Prototyping", "Full Stack", "Team Collaboration"],
+      highlight: "Rapid feature iteration and collaborative software design"
     }
   ] as Hackathon[],
 
   interests: [
     {
       title: "Artificial Intelligence",
-      icon: "Cpu",
-      description: "Passionate about autonomous agents, neural architectures, and utilizing AI to amplify human productivity and scientific discovery."
+      description: "Exploring foundation models, practical neural architectures, and how AI can automate complex reasoning tasks."
     },
     {
-      title: "Generative AI",
-      icon: "Sparkles",
-      description: "Experimenting with LLMs, diffusion systems, prompt engineering, and embedding generative capabilities into practical applications."
+      title: "Startups & Product Building",
+      description: "Fascinated by building early-stage software products from scratch, finding product-market fit, and creating tools that people genuinely use."
     },
     {
-      title: "Startups & Entrepreneurship",
-      icon: "Rocket",
-      description: "Obsessed with creating early-stage ventures from first principles, finding product-market fit, and designing scalable tech business models."
+      title: "Algorithmic Problem Solving",
+      description: "Practicing competitive programming in C++ to sharpen mathematical reasoning, data structure intuition, and runtime complexity analysis."
     },
     {
-      title: "Business & Product Innovation",
-      icon: "TrendingUp",
-      description: "Understanding user psychology, market dynamics, and operational efficiency to convert raw technology into products people love."
-    },
-    {
-      title: "Creative Problem-Solving",
-      icon: "Lightbulb",
-      description: "Breaking down complex ambiguities into clean, modular, and elegant engineering architectures."
-    },
-    {
-      title: "Building Real-World Impact",
-      icon: "Globe",
-      description: "Committed to technology that addresses genuine human needs — from rural ecology (AquaMind) to accessible education (ConceptQuiz AI)."
+      title: "Clean Software Architecture",
+      description: "Advocating for maintainable, modular codebases, predictable API contracts, and performant web applications."
     }
-  ],
-
-  codingProfiles: {
-    github: {
-      username: "charanmaram13",
-      url: "https://github.com/charanmaram13",
-      highlights: "Active repositories, full-stack architectures & open-source exploration"
-    },
-    linkedin: {
-      username: "charan-maram",
-      url: "https://www.linkedin.com/in/charan-maram/",
-      highlights: "Professional network, engineering updates & student tech leadership"
-    },
-    leetcode: {
-      username: "aDIu5IwPzC",
-      url: "https://leetcode.com/u/aDIu5IwPzC/",
-      highlights: "Algorithmic problem solving, Data Structures & C++ competitive programming"
-    }
-  }
+  ]
 };
-

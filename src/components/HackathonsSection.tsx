@@ -1,74 +1,59 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Trophy, Calendar, Users, Award, ExternalLink, Flag } from 'lucide-react';
+import { Trophy, Calendar, Users, Award, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export const HackathonsSection: React.FC = () => {
   return (
-    <section id="hackathons" className="relative py-24 border-t border-cyan-500/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="hackathons" className="py-24 border-t border-[#E8E8E3] bg-[#FAFAF7]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-cyan-500/30 text-xs font-mono text-cyan-300 mb-3">
-            <Trophy className="w-3.5 h-3.5 text-cyan-400" />
-            <span>COMPETITIVE HACKING & SPRINT ENGINEERING</span>
+        {/* Section Heading */}
+        <div className="max-w-3xl mb-14">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-semibold text-[#4169E1] mb-3">
+            <Trophy className="w-3.5 h-3.5" />
+            <span>HACKATHONS & SPRINTS</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-            Hackathons & <span className="text-cyan-400">Innovations</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#202124] tracking-tight">
+            Competitive <span className="text-[#4169E1]">Builds</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-400 font-sans">
-            High-velocity problem-solving, rapid prototyping, and real-world system deployments under intensive sprint constraints.
+          <p className="mt-3 text-base text-[#6B7280]">
+            Rapid prototyping, high-pressure problem solving, and building working software within strict timeframes.
           </p>
         </div>
 
-        {/* Hackathon Cards Timeline */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {PORTFOLIO_DATA.hackathons.map((hack, idx) => (
-            <motion.div
+        {/* Hackathon Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {PORTFOLIO_DATA.hackathons.map((hack) => (
+            <div
               key={hack.id}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.15 }}
-              className="relative p-6 sm:p-7 rounded-2xl bg-slate-950/80 border border-cyan-500/25 hover:border-cyan-400 transition-all duration-300 flex flex-col justify-between shadow-[0_0_30px_rgba(0,240,255,0.06)] hover:shadow-[0_0_35px_rgba(0,240,255,0.18)] hover:-translate-y-1 backdrop-blur-md"
+              className="p-7 rounded-2xl border border-[#E8E8E3] bg-white hover:border-[#4169E1]/40 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                {/* Year / Period Badge */}
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-mono px-3 py-1 rounded-full bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 flex items-center gap-1.5">
-                    <Calendar className="w-3 h-3" />
+                <div className="flex items-center justify-between text-xs text-[#6B7280] mb-3">
+                  <span className="inline-flex items-center gap-1.5 font-medium bg-[#FAFAF7] px-2.5 py-1 rounded-md border border-[#E8E8E3]">
+                    <Calendar className="w-3.5 h-3.5 text-[#4169E1]" />
                     <span>{hack.period}</span>
                   </span>
-                  <span className="text-[10px] font-mono text-slate-500">
-                    EVENT #{idx + 1}
-                  </span>
+                  <span className="font-medium text-[#6B7280]">{hack.role}</span>
                 </div>
 
-                {/* Event Title & Project */}
-                <h3 className="font-display text-xl font-bold text-white mb-1.5">
+                <h3 className="text-xl font-bold text-[#202124] tracking-tight mb-1">
                   {hack.title}
                 </h3>
-                <div className="text-xs font-mono text-cyan-400 mb-3 font-semibold">
+
+                <p className="text-xs font-semibold text-[#4169E1] mb-3">
                   Project: {hack.project}
-                </div>
+                </p>
 
-                {/* Role */}
-                <div className="text-xs font-mono text-slate-400 mb-4 flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5 text-slate-500" />
-                  <span>Role: {hack.role}</span>
-                </div>
-
-                {/* Narrative */}
-                <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed mb-4">
+                <p className="text-sm text-[#6B7280] leading-relaxed mb-4">
                   {hack.description}
                 </p>
 
-                {/* Key Technical Highlight */}
                 {hack.highlight && (
-                  <div className="p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-xs font-mono text-cyan-300/90 mb-4">
-                    <span className="text-slate-400 block text-[10px] uppercase tracking-wider mb-0.5">
-                      Technical Impact:
+                  <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs text-[#202124] mb-4">
+                    <span className="text-[#4169E1] block text-[11px] font-bold uppercase mb-0.5 flex items-center gap-1">
+                      <Sparkles className="w-3 h-3" />
+                      Highlight
                     </span>
                     {hack.highlight}
                   </div>
@@ -76,17 +61,17 @@ export const HackathonsSection: React.FC = () => {
               </div>
 
               {/* Tags */}
-              <div className="pt-4 border-t border-slate-900 flex flex-wrap gap-1.5">
-                {hack.tags.map((t, tIdx) => (
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#E8E8E3]">
+                {hack.tags.map((t, idx) => (
                   <span
-                    key={tIdx}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400"
+                    key={idx}
+                    className="text-xs font-medium px-2.5 py-0.5 rounded-md bg-[#FAFAF7] text-[#374151] border border-[#E8E8E3]"
                   >
-                    #{t}
+                    {t}
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -94,4 +79,4 @@ export const HackathonsSection: React.FC = () => {
     </section>
   );
 };
-
+export default HackathonsSection;

@@ -1,18 +1,8 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Mail, MapPin, Send, MessageSquare, Bot, 
-  Github, Linkedin, CheckCircle2, AlertCircle, RefreshCw 
-} from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { Mail, MapPin, Send, CheckCircle2, AlertCircle, ArrowUpRight, MessageSquare, Linkedin, Github } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { soundEngine } from '../utils/audioEngine';
 
-interface ContactSectionProps {
-  onOpenChatWithQuery: (query: string) => void;
-}
-
-export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenChatWithQuery }) => {
+export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -28,7 +18,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenChatWithQu
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    soundEngine.playBeep(1100, 0.04);
     setIsSubmitting(true);
     setStatusMessage(null);
 
@@ -42,96 +31,77 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenChatWithQu
       const data = await response.json();
 
       if (response.ok && data.success) {
-        soundEngine.playSuccess();
-        confetti({
-          particleCount: 70,
-          spread: 60,
-          origin: { y: 0.8 },
-          colors: ['#00f0ff', '#0070f3', '#39ff14'],
-        });
         setStatusMessage({
           type: 'success',
-          text: data.message || 'Transmission dispatched successfully to Charan Maram!',
+          text: data.message || 'Thank you! Your message has been sent successfully.',
         });
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
         setStatusMessage({
           type: 'error',
-          text: data.error || 'Unable to transmit message. Please email directly.',
+          text: data.error || 'Unable to send message right now. Please email directly.',
         });
       }
-    } catch (err) {
+    } catch {
       setStatusMessage({
         type: 'error',
-        text: 'Network transmission timeout. You can email Charan directly at charanmaram1311@gmail.com.',
+        text: 'Network error. Please email directly at charanmaram1311@gmail.com.',
       });
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleNovaRelay = () => {
-    soundEngine.playSuccess();
-    const relayQuery = formData.message.trim() 
-      ? `Hi NOVA, please relay this inquiry from ${formData.name || 'a visitor'} (${formData.email || 'no email provided'}): "${formData.message}"`
-      : "Hi NOVA, I'd like to get in touch with Charan Maram for software engineering opportunities or startup collaborations.";
-    onOpenChatWithQuery(relayQuery);
-  };
-
   return (
-    <section id="contact" className="relative py-24 border-t border-cyan-500/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-24 border-t border-[#E8E8E3] bg-[#FAFAF7]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-cyan-500/30 text-xs font-mono text-cyan-300 mb-3">
-            <Mail className="w-3.5 h-3.5 text-cyan-400" />
-            <span>TRANSMISSION PORTAL</span>
+        {/* Section Heading */}
+        <div className="max-w-3xl mb-14">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-semibold text-[#4169E1] mb-3">
+            <MessageSquare className="w-3.5 h-3.5" />
+            <span>GET IN TOUCH</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-            Connect with <span className="text-cyan-400">Charan</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#202124] tracking-tight">
+            Let's Start a <span className="text-[#4169E1]">Conversation</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-400 font-sans">
-            Have a project in mind, software opportunity, AI research initiative, or startup proposition? Initiate transmission.
+          <p className="mt-3 text-base text-[#6B7280]">
+            Whether you have an internship or full-time opportunity, project inquiry, or just want to discuss software and AI, I'd love to hear from you.
           </p>
         </div>
 
-        {/* Contact Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Left Column: Direct Info & NOVA Relay Card */}
+          {/* Direct Contact Details Card */}
           <div className="lg:col-span-5 space-y-6">
-            
-            {/* Direct Channel Box */}
-            <div className="p-6 sm:p-7 rounded-2xl bg-slate-950/80 border border-cyan-500/30 shadow-[0_0_30px_rgba(0,240,255,0.06)] backdrop-blur-md space-y-5">
-              <h3 className="font-display text-xl font-bold text-white mb-2">
-                Direct Channels
+            <div className="p-8 rounded-3xl border border-[#E8E8E3] bg-white shadow-xs space-y-6">
+              <h3 className="text-lg font-bold text-[#202124] tracking-tight">
+                Direct Contact
               </h3>
-
-              <div className="space-y-4">
+              
+              <div className="space-y-5">
                 <a
                   href={`mailto:${PORTFOLIO_DATA.brand.email}`}
-                  onClick={() => soundEngine.playBeep(900, 0.04)}
-                  className="flex items-center gap-3.5 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 text-slate-200 hover:text-cyan-300 transition group"
+                  className="flex items-center gap-4 text-[#202124] hover:text-[#4169E1] transition group"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-cyan-950 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 text-[#4169E1]">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="block text-[11px] font-mono text-slate-400 uppercase">Primary Email</span>
-                    <span className="text-sm font-mono font-medium text-white group-hover:text-cyan-300">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Email Address</span>
+                    <span className="text-sm font-semibold text-[#202124] group-hover:text-[#4169E1] transition-colors">
                       {PORTFOLIO_DATA.brand.email}
                     </span>
                   </div>
                 </a>
 
-                <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-200">
-                  <div className="w-10 h-10 rounded-lg bg-slate-800/80 border border-slate-700 flex items-center justify-center text-cyan-400">
+                <div className="flex items-center gap-4 text-[#202124]">
+                  <div className="w-12 h-12 rounded-2xl bg-[#FAFAF7] border border-[#E8E8E3] flex items-center justify-center shrink-0 text-[#6B7280]">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="block text-[11px] font-mono text-slate-400 uppercase">Station Location</span>
-                    <span className="text-sm font-mono font-medium text-white">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Location</span>
+                    <span className="text-sm font-semibold text-[#202124]">
                       {PORTFOLIO_DATA.brand.location}
                     </span>
                   </div>
@@ -139,77 +109,63 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenChatWithQu
               </div>
 
               {/* Social Quick Links */}
-              <div className="pt-2 flex gap-3">
+              <div className="pt-6 border-t border-[#E8E8E3] flex flex-wrap gap-2.5">
                 <a
                   href={PORTFOLIO_DATA.brand.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-blue-500/40 text-xs font-mono text-slate-300 hover:text-blue-300 flex items-center justify-center gap-2 transition"
+                  className="px-4 py-2 rounded-xl border border-[#E8E8E3] hover:border-[#0A66C2] bg-white hover:bg-blue-50/50 text-[#202124] text-xs font-semibold transition inline-flex items-center gap-1.5 shadow-2xs"
                 >
-                  <Linkedin className="w-4 h-4 text-blue-400" />
+                  <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
                   <span>LinkedIn</span>
+                  <ArrowUpRight className="w-3 h-3 text-[#6B7280]" />
                 </a>
+
                 <a
                   href={PORTFOLIO_DATA.brand.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/40 text-xs font-mono text-slate-300 hover:text-cyan-300 flex items-center justify-center gap-2 transition"
+                  className="px-4 py-2 rounded-xl border border-[#E8E8E3] hover:border-[#202124] bg-white hover:bg-slate-50 text-[#202124] text-xs font-semibold transition inline-flex items-center gap-1.5 shadow-2xs"
                 >
-                  <Github className="w-4 h-4 text-white" />
+                  <Github className="w-3.5 h-3.5 text-[#202124]" />
                   <span>GitHub</span>
+                  <ArrowUpRight className="w-3 h-3 text-[#6B7280]" />
                 </a>
               </div>
             </div>
 
-            {/* NOVA AI Assisted Contact Experience */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-cyan-950/40 to-slate-950 border border-cyan-500/40 shadow-xl space-y-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-400 flex items-center justify-center text-cyan-400">
-                  <Bot className="w-4 h-4" />
-                </div>
-                <h4 className="font-display text-sm font-bold text-white tracking-wide">
-                  NOVA-Assisted Contact Protocol
-                </h4>
-              </div>
-              <p className="text-xs text-slate-300 font-sans leading-relaxed">
-                Prefer immediate conversational assistance? Instruct NOVA to package your inquiry or answer preliminary queries regarding Charan's availability.
+            {/* Response Time Callout */}
+            <div className="p-6 rounded-2xl bg-white border border-[#E8E8E3] shadow-2xs flex items-center gap-3">
+              <span className="relative flex h-3 w-3 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+              </span>
+              <p className="text-xs font-medium text-[#6B7280]">
+                Quick turnaround time: typically responding within 24 hours.
               </p>
-              <button
-                type="button"
-                onClick={handleNovaRelay}
-                className="w-full py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-300 text-xs font-mono flex items-center justify-center gap-2 transition"
-              >
-                <Bot className="w-3.5 h-3.5" />
-                <span>Ask NOVA to Relay Transmission</span>
-              </button>
             </div>
-
           </div>
 
-          {/* Right Column: Interactive Validated Contact Form */}
+          {/* Contact Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-2xl bg-slate-950/90 border border-cyan-500/30 shadow-[0_0_35px_rgba(0,240,255,0.08)] backdrop-blur-md">
-              
-              <h3 className="font-display text-xl font-bold text-white mb-2 flex items-center gap-2">
-                <span>Direct Dispatch Form</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 border border-cyan-500/30 text-cyan-300">
-                  SSL ENCRYPTED
-                </span>
+            <div className="p-8 sm:p-10 rounded-3xl border border-[#E8E8E3] bg-white shadow-xs">
+              <h3 className="text-xl font-bold text-[#202124] tracking-tight mb-2">
+                Send a Direct Message
               </h3>
-              <p className="text-xs text-slate-400 font-mono mb-6">
-                Deliver message directly to Charan's personal inbox with verified transmission.
+              <p className="text-sm text-[#6B7280] mb-6">
+                Fill in the details below and your note will be delivered straight to my inbox.
               </p>
 
               {statusMessage && (
-                <div className={`p-4 rounded-xl mb-6 flex items-start gap-3 text-xs font-mono ${
+                <div className={`p-4 rounded-xl mb-6 flex items-start gap-3 text-xs font-medium ${
                   statusMessage.type === 'success'
-                    ? 'bg-green-950/60 border border-green-500/40 text-green-300'
-                    : 'bg-red-950/60 border border-red-500/40 text-red-300'
+                    ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+                    : 'bg-red-50 border border-red-200 text-red-800'
                 }`}>
                   {statusMessage.type === 'success' ? (
-                    <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
                   ) : (
-                    <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
                   )}
                   <span>{statusMessage.text}</span>
                 </div>
@@ -218,7 +174,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenChatWithQu
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-[#374151] mb-1.5">
                       Your Name *
                     </label>
                     <input
@@ -227,13 +183,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenChatWithQu
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      placeholder="e.g. Alex Morgan"
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 focus:border-cyan-400 text-white text-sm font-sans placeholder-slate-600 focus:outline-none transition shadow-inner"
+                      placeholder="e.g. Alex Sharma"
+                      className="w-full px-4 py-3 rounded-xl bg-[#FAFAF7] border border-[#E8E8E3] focus:border-[#4169E1] focus:bg-white text-[#202124] text-sm placeholder-[#9CA3AF] focus:outline-none transition shadow-2xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-[#374151] mb-1.5">
                       Email Address *
                     </label>
                     <input
@@ -242,29 +198,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenChatWithQu
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="e.g. alex@company.com"
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 focus:border-cyan-400 text-white text-sm font-sans placeholder-slate-600 focus:outline-none transition shadow-inner"
+                      placeholder="alex@example.com"
+                      className="w-full px-4 py-3 rounded-xl bg-[#FAFAF7] border border-[#E8E8E3] focus:border-[#4169E1] focus:bg-white text-[#202124] text-sm placeholder-[#9CA3AF] focus:outline-none transition shadow-2xs"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5">
-                    Subject / Project Context
+                  <label className="block text-xs font-semibold text-[#374151] mb-1.5">
+                    Subject
                   </label>
                   <input
                     type="text"
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    placeholder="e.g. Software Role / AI Collaboration / AquaMind Inquiry"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 focus:border-cyan-400 text-white text-sm font-sans placeholder-slate-600 focus:outline-none transition shadow-inner"
+                    placeholder="Project Inquiry / Job Opportunity / Collaboration"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAFAF7] border border-[#E8E8E3] focus:border-[#4169E1] focus:bg-white text-[#202124] text-sm placeholder-[#9CA3AF] focus:outline-none transition shadow-2xs"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5">
-                    Message Payload *
+                  <label className="block text-xs font-semibold text-[#374151] mb-1.5">
+                    Message *
                   </label>
                   <textarea
                     name="message"
@@ -272,27 +228,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenChatWithQu
                     rows={4}
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Tell Charan about your team, project requirements, or ideas..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 focus:border-cyan-400 text-white text-sm font-sans placeholder-slate-600 focus:outline-none transition shadow-inner"
+                    placeholder="Write your note or question here..."
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAFAF7] border border-[#E8E8E3] focus:border-[#4169E1] focus:bg-white text-[#202124] text-sm placeholder-[#9CA3AF] focus:outline-none transition shadow-2xs"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-semibold text-xs font-mono tracking-widest uppercase transition flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(0,240,255,0.3)] disabled:opacity-50"
+                  className="w-full py-3.5 rounded-xl bg-[#4169E1] hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm hover:shadow"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <RefreshCw className="w-4 h-4 animate-spin" />
-                      <span>Transmitting Payload...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Transmit Message</span>
-                      <Send className="w-4 h-4" />
-                    </>
-                  )}
+                  <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                  <Send className="w-4 h-4" />
                 </button>
               </form>
 
@@ -305,4 +252,4 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenChatWithQu
     </section>
   );
 };
-
+export default ContactSection;
