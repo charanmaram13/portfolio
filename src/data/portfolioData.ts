@@ -299,7 +299,8 @@ export const PORTFOLIO_DATA = {
       ],
       technologies: ["Node.js", "Express.js", "React.js", "SQL", "Document Parsing", "Tailwind CSS"],
       category: "FinTech",
-      status: "In Progress"
+      status: "In Progress",
+      liveUrl: "https://rupeeradar.base44.app/"
     },
     {
       id: "sls-jewellers",
